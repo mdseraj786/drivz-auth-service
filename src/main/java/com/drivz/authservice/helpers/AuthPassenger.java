@@ -29,4 +29,8 @@ public class AuthPassenger extends Passenger implements UserDetails {
     public String getUsername() {
         return this.username;
     }
+    @Override
+    public String getPassword(){
+        return this.password;
+    }
 }

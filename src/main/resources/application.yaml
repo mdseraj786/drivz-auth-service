@@ -41,3 +41,4 @@ logging.level.org.flywaydb: DEBUG
 # jwt key
 jwt-secret: "laksjd;fkajsd;klfjas;kdljfa;klsjdf;askjdf;akjsd;flkjaskd;fja;skdfj;kalsdjfkajsdklfjaklsjdf;laskjf;lk"
 jwt-expiry: 3600
+cookies-expiry: 3600

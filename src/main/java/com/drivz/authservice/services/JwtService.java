@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 @Service
-public class JwtService implements CommandLineRunner {
+public class JwtService {
     
     @Value("${jwt-secret}")
     private String secret;
@@ -24,9 +24,8 @@ public class JwtService implements CommandLineRunner {
     @Value("${jwt-expiry}")
     private int expiry;
 
-    private String createToken(Map<String,Object> map, String email){
+    public String createToken(Map<String,Object> map, String email){
         Date expiryDate = new Date(new Date().getTime()+expiry*1000L);
-        
         return Jwts.builder()
                 .claims(map)
                 .issuedAt(new Date())
@@ -34,10 +33,12 @@ public class JwtService implements CommandLineRunner {
                 .subject(email)
                 .signWith(getKey())
                 .compact();
-                
     }
-    
-    private Claims extractAllPayload(String token){
+    public String createToken(String email){
+        return createToken(new HashMap<>(),email);
+    }
+
+    public Claims extractAllPayload(String token){
         return Jwts
                 .parser()
                 .verifyWith(getKey())
@@ -51,33 +52,33 @@ public class JwtService implements CommandLineRunner {
         final Claims claims = extractAllPayload(token);
         return claimsTFunction.apply(claims);
     }
-    
-    private Date extractExpiration(String token){
+
+    public Date extractExpiration(String token){
         return extractClaim(token,Claims::getExpiration);
     }
-    
-    private String extractEmail(String token){
+
+    public String extractEmail(String token){
         return extractClaim(token,Claims::getSubject);
     }
-    
-    private String extractPhoneNo(String token){
+
+    public String extractPhoneNo(String token){
         Claims claims = extractAllPayload(token);
         Object phoneNo = claims.get("phoneNo");
         return phoneNo.toString();
     }
-    
-    private Object extractPayload(String token, String payloadKey){
+
+    public Object extractPayload(String token, String payloadKey){
         // this method for fetch any of them passing object for key field
         
         return extractAllPayload(token).get(payloadKey); // this return based on object which object did you pass
     }
     
     // this method return true if token expired else false
-    private boolean isTokenExpired(String token){
+    public boolean isTokenExpired(String token){
         return extractExpiration(token).before(new Date());
     }
-    
-    private boolean validateToken(String token, String email){
+
+    public boolean validateToken(String token, String email){
         final String fetchEmailFromToken = extractEmail(token);
         return fetchEmailFromToken.equals(email) && !isTokenExpired(token);
     }
@@ -86,17 +87,17 @@ public class JwtService implements CommandLineRunner {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    @Override
-    public void run(String... args) throws Exception {
-        Map<String,Object> map = new HashMap<>();
-        map.put("name","seraj");
-        map.put("phoneNo","9999999999");
-
-        String result = createToken(map, "abc@gmail.com");
-        System.out.println(result);
-
-        System.out.println(extractPhoneNo(result));
-        System.out.println(extractPayload(result,"email"));
-        System.out.println(extractPayload(result,"name"));
-    }
+//    @Override
+//    public void run(String... args) throws Exception {
+//        Map<String,Object> map = new HashMap<>();
+//        map.put("name","seraj");
+//        map.put("phoneNo","9999999999");
+//
+//        String result = createToken(map, "abc@gmail.com");
+//        System.out.println(result);
+//
+//        System.out.println(extractPhoneNo(result));
+//        System.out.println(extractPayload(result,"email"));
+//        System.out.println(extractPayload(result,"name"));
+//    }
 }

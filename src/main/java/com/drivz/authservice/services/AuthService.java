@@ -5,15 +5,17 @@ import com.drivz.authservice.dtos.PassengerSingUpRequestDto;
 import com.drivz.authservice.models.Passenger;
 import com.drivz.authservice.repository.PassengerRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AuthService {
     private final PassengerRepository  passengerRepository;
-    private final BCryptPasswordEncoder bCryptPasswordEncoder;
-    public AuthService(PassengerRepository passengerRepository, BCryptPasswordEncoder bCryptPasswordEncoder) {
+    private final PasswordEncoder passwordEncoder;
+    
+    public AuthService(PassengerRepository passengerRepository, PasswordEncoder bCryptPasswordEncoder) {
         this.passengerRepository = passengerRepository;
-        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
+        this.passwordEncoder = bCryptPasswordEncoder;
     }
 
 
@@ -22,7 +24,7 @@ public class AuthService {
         Passenger passenger = Passenger.builder()
                 .email(passengerSingUpRequestDto.getEmail())
                 .name(passengerSingUpRequestDto.getName())
-                .password(bCryptPasswordEncoder.encode(passengerSingUpRequestDto.getPassword()))
+                .password(passwordEncoder.encode(passengerSingUpRequestDto.getPassword()))
                 .phoneNumber(passengerSingUpRequestDto.getPhoneNumber())
                 .build();
 
