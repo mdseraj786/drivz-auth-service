@@ -1,6 +1,7 @@
 package com.drivz.authservice.dtos;
 
 
+import com.drivz.authservice.models.Passenger;
 import lombok.*;
 
 import java.util.Date;
@@ -18,5 +19,17 @@ public class PassengerDto {
     private String password; // hashed password
     private String phoneNumber;
     private Date createdAt;
+    
+    
+    public static PassengerDto fromPassenger(Passenger passenger){
+        return PassengerDto.builder()
+                .id(passenger.getId())
+                .name(passenger.getName())
+                .email(passenger.getEmail())
+                .password(passenger.getPassword())
+                .phoneNumber(passenger.getPhoneNumber())
+                .createdAt(passenger.getCreatedAt())
+                .build();
+    }
 }
 

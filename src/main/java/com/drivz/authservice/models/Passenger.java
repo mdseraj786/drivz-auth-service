@@ -14,14 +14,14 @@ import java.util.List;
 @Builder
 @Getter
 @Setter
-@NoArgsConstructor
 @AllArgsConstructor
 @JsonIgnoreProperties({"HibernateLazyInitializer","handler","bookings"})
+@NoArgsConstructor
 public class Passenger extends BaseModel {
-    @Column(nullable = false)
+    @Column(nullable = false)   
     private String name;
     
-    @Column(nullable = false)
+    @Column(nullable = false,unique = true)
     private String email;
     
     @Column(nullable = false)
@@ -31,5 +31,5 @@ public class Passenger extends BaseModel {
     private String phoneNumber;
     
     @OneToMany(mappedBy = "passenger")
-    private List<Booking> bookings = new ArrayList<>();
+    private List<Booking> bookings ;
 }
