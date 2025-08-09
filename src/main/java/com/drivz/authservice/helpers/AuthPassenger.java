@@ -1,6 +1,6 @@
 package com.drivz.authservice.helpers;
 
-import com.drivz.authservice.models.Passenger;
+import com.drivz.commonLibrary.models.Passenger;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 

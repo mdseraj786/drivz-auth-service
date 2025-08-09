@@ -1,7 +1,7 @@
 package com.drivz.authservice.dtos;
 
 
-import com.drivz.authservice.models.Passenger;
+import com.drivz.commonLibrary.models.Passenger;
 import lombok.*;
 
 import java.util.Date;

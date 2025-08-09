@@ -22,13 +22,13 @@ spring:
   #    defer-datasource-initialization: true
   
   # configuration of flyway for database migration 
-  flyway:
-    enabled: true
-    url: jdbc:mysql://localhost:3306/drivz_db
-    user: root
-    password: Seraj@123
-    locations:
-      - classpath:db/migration
+#  flyway:
+#    enabled: true
+#    url: jdbc:mysql://localhost:3306/drivz_db
+#    user: root
+#    password: Seraj@123
+#    locations:
+#      - classpath:db/migration
 
 
   jackson:

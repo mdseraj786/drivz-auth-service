@@ -2,9 +2,8 @@ package com.drivz.authservice.services;
 
 import com.drivz.authservice.dtos.PassengerDto;
 import com.drivz.authservice.dtos.PassengerSingUpRequestDto;
-import com.drivz.authservice.models.Passenger;
 import com.drivz.authservice.repository.PassengerRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import com.drivz.commonLibrary.models.Passenger;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

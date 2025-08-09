@@ -1,8 +1,8 @@
 package com.drivz.authservice.services;
 
 import com.drivz.authservice.helpers.AuthPassenger;
-import com.drivz.authservice.models.Passenger;
 import com.drivz.authservice.repository.PassengerRepository;
+import com.drivz.commonLibrary.models.Passenger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
